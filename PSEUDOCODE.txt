@@ -1,0 +1,20 @@
+Project Plan for PermitPilot
+Author: Adityan Vinodhan
+
+Goal:
+Build a desktop app to help student drivers track their 50 required practice hours for Washington State so they don't have to rely on paper logbooks.
+
+Step 1: Figure out how to save the data
+I need to save driving sessions in a text file named drives.txt so the logs don't disappear when the program closes. Each line in the file will store one drive, separated by vertical bar pipes like Date | Hours | Night Hours | Vehicle | Notes. I'll write logic to read lines from this file, write new entries to the end of it, and calculate total hours and night hours by adding up the numbers in the list.
+
+Step 2: Build the app layout
+I'll set up a desktop window with a dark  theme. The left side will have a sidebar menu with buttons for Dashboard, Log Drive, History, and Settings. The right side will be the main screen that changes its contents depending on which sidebar button you click.
+
+Step 3: Plan out what each screen does
+- Dashboard: When the app opens, it loads drives.txt and calculates total hours, night hours, and how many hours are remaining out of 50. It displays these stats on cards, updates a visual progress bar, and shows a quick card with the most recent drive details.
+- Log Drive Screen: A form with text boxes for Date, Hours, Night Hours, Vehicle, and Notes. When the user clicks Save, it checks that required fields aren't blank, that hours are actual numbers, and that night hours aren't larger than total hours. If something is wrong, it displays a red error message. If everything is valid, it appends the drive to drives.txt, shows a green success message, and redirects back to the dashboard.
+- History Screen: Reads drives.txt and displays all past driving sessions in a scrollable list with the newest drives at the top. If no drives are saved yet, it displays a message letting the user know the history is empty.
+- Settings Screen: Includes toggle buttons to switch between dark mode and light mode, along with basic project details like the version number and author name.
+
+Step 4: Launch the application
+Create a main launcher script that starts up the user interface and keeps the app running until the user closes the window.
